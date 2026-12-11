@@ -40,8 +40,12 @@ jobs:
         run: |
           set -euo pipefail
           docker run --rm -v "$PWD/$PACKAGE_ROOT:/recipes:ro" archlinux:base-devel bash -euc '
-            pacman -Syu --noconfirm
+            pacman -Syu --noconfirm --needed sudo
             useradd -m builder
+            install -d -m 0750 /etc/sudoers.d
+            echo "builder ALL=(root) NOPASSWD: /usr/bin/pacman" > /etc/sudoers.d/90-package-builder
+            chmod 0440 /etc/sudoers.d/90-package-builder
+            visudo -cf /etc/sudoers.d/90-package-builder
             for recipe in /recipes/*/PKGBUILD; do
               [[ -f "$recipe" ]] || continue
               work=$(mktemp -d)
@@ -49,7 +53,7 @@ jobs:
               chown -R builder:builder "$work"
               cd "$work"
               runuser -u builder -- makepkg --printsrcinfo
-              runuser -u builder -- makepkg --noconfirm
+              runuser -u builder -- makepkg --syncdeps --noconfirm
               pacman -U --noconfirm --needed ./*.pkg.tar.zst
               if [[ "$(basename "$(dirname "$recipe")")" == pull-packager ]]; then pull-packager help; fi
             done
