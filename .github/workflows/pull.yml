@@ -1,6 +1,9 @@
 name: Pull Arch packages
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/pull.yml', '.github/workflows/verify.yml', '.pull-packaging.txtar']
   schedule:
     - cron: '0 19 * * *'
   push:
