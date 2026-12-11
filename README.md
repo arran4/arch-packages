@@ -1,5 +1,7 @@
 # Arran's Arch Linux packages
 
+[Browse the searchable package catalogue](https://arran4.github.io/arch-packages/). The catalogue documents these recipes; it does not host a package feed.
+
 Arch Linux PKGBUILD recipes for applications developed by Arran Ubels. Available for general use and personal development environments.
 
 ## Get the package collection
