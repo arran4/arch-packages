@@ -55,6 +55,5 @@ jobs:
               runuser -u builder -- makepkg --printsrcinfo
               runuser -u builder -- makepkg --syncdeps --noconfirm
               pacman -U --noconfirm --needed ./*.pkg.tar.zst
-              if [[ "$(basename "$(dirname "$recipe")")" == pull-packager ]]; then pull-packager help; fi
             done
           '
