@@ -1,0 +1,17 @@
+# Binary package; archive must contain the executable at its root.
+pkgname='mvcommon'
+pkgver='1.0.11'
+pkgrel=1
+pkgdesc='Tool for moving files into a folder where they have a common prefix'
+arch=('x86_64' 'aarch64' )
+url='https://github.com/arran4/mvcommon'
+license=('GPL-3.0-only')
+source_x86_64=('https://github.com/arran4/mvcommon/releases/download/v1.0.11/mvcommon_1.0.11_linux_amd64.tar.gz')
+sha256sums_x86_64=('e0b3b3eb290791f2f4f4e706fdbd6c8575ee87319ed9821fc8ec5f24bec5fcd5')
+source_aarch64=('https://github.com/arran4/mvcommon/releases/download/v1.0.11/mvcommon_1.0.11_linux_arm64.tar.gz')
+sha256sums_aarch64=('f0d682566798c0712f8fc46bcc3e7b31e1d0413e8a94e2024fe947b3c0bb8fca')
+
+package() {
+  install -Dm755 "$srcdir/mvcommon" "$pkgdir/usr/bin/mvcommon"
+
+}
