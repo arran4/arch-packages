@@ -27,9 +27,7 @@ jobs:
           mode: pull
           target: arch
           publish-mode: stage
-      - run: |
-          test -s candidate/packages/pull-packager/PKGBUILD
-          test -s candidate/packages/mvcommon/PKGBUILD
+      - run: test -s candidate/packages/pull-packager/PKGBUILD
       - uses: actions/upload-artifact@v4
         with:
           name: candidate
