@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   pull_request:
     branches: [main]
-    paths: ['packages/**', '.github/workflows/verify.yml']
+    paths: ['packages/**', '.github/workflows/verify.yml', 'scripts/arch-repository.sh']
 permissions:
   contents: read
 jobs:
@@ -24,65 +24,14 @@ jobs:
         with:
           name: candidate
           path: candidate
-      - name: Select package tree
+      - name: Select changed Arch recipes
+        shell: bash
         env:
           CANDIDATE: ${{ inputs.candidate }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           set -euo pipefail
-          root="$RUNNER_TEMP/arch-recipes"
-          mkdir -p "$root"
-          if [[ "$CANDIDATE" == true ]]; then
-            for dir in candidate/packages/*/; do
-              [[ -f "$dir/PKGBUILD" ]] || continue
-              name=$(basename "$dir")
-              if ! diff -qr "$dir" "packages/$name" >/dev/null 2>&1; then
-                cp -a "$dir" "$root/$name"
-              fi
-            done
-          elif [[ -n "$BASE_SHA" ]] && git diff --quiet "$BASE_SHA" HEAD -- .github/workflows/verify.yml; then
-            while IFS= read -r -d '' file; do
-              [[ "$file" == packages/*/* ]] || continue
-              name=${file#packages/}
-              name=${name%%/*}
-              [[ -f "packages/$name/PKGBUILD" ]] || continue
-              [[ -d "$root/$name" ]] || cp -a "packages/$name" "$root/$name"
-            done < <(git diff --name-only -z "$BASE_SHA" HEAD)
-          else
-            cp -a packages/. "$root/"
-          fi
-          echo "PACKAGE_ROOT=$root" >> "$GITHUB_ENV"
-      - name: Build and install PKGBUILDs as native Arch packages
-        shell: bash
-        run: |
-          set -euo pipefail
-          docker run --rm -v "$PACKAGE_ROOT:/recipes:ro" archlinux:base-devel bash -euo pipefail -c '
-            pacman -Syu --noconfirm --needed sudo namcap
-            useradd -m builder
-            install -d -m 0750 /etc/sudoers.d
-            echo "builder ALL=(root) NOPASSWD: /usr/bin/pacman" > /etc/sudoers.d/90-package-builder
-            chmod 0440 /etc/sudoers.d/90-package-builder
-            visudo -cf /etc/sudoers.d/90-package-builder
-            lint() {
-              local log
-              log=$(mktemp)
-              namcap "$@" | tee "$log"
-              if grep -Eq "(^|[[:space:]])E:" "$log"; then
-                echo "namcap reported packaging errors" >&2
-                exit 1
-              fi
-            }
-            for recipe in /recipes/*/PKGBUILD; do
-              [[ -f "$recipe" ]] || continue
-              work=$(mktemp -d)
-              cp -r "$(dirname "$recipe")/." "$work/"
-              chown -R builder:builder "$work"
-              cd "$work"
-              lint PKGBUILD
-              runuser -u builder -- makepkg --printsrcinfo > /tmp/arch-srcinfo
-              if [[ -f .SRCINFO ]]; then diff -u .SRCINFO /tmp/arch-srcinfo; fi
-              runuser -u builder -- makepkg --syncdeps --noconfirm
-              lint ./*.pkg.tar.zst
-              pacman -U --noconfirm --needed ./*.pkg.tar.zst
-            done
-          '
+          bash scripts/arch-repository.sh select "$RUNNER_TEMP/arch-recipes" "$CANDIDATE" "$BASE_SHA"
+          echo "PACKAGE_ROOT=$RUNNER_TEMP/arch-recipes" >> "$GITHUB_ENV"
+      - name: Native Arch recipe and package verification
+        run: bash scripts/arch-repository.sh build "$PACKAGE_ROOT" "$RUNNER_TEMP/arch-built"
