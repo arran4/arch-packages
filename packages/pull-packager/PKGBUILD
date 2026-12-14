@@ -1,23 +1,24 @@
 # Binary package; explicit bundles preserve the complete application directory.
 pkgname='pull-packager'
-pkgver='0.1.11'
-pkgrel=2
+pkgver='0.1.13'
+pkgrel=1
 pkgdesc='Release and pull package definitions'
 arch=('x86_64' 'aarch64' )
 url='https://arran4.github.io/pull-packager/'
 license=('AGPL-3.0-only')
+# Preserve upstream binary contents, including any supplied debug symbols.
 options=('!strip' '!debug')
 depends=('github-cli' )
-source_x86_64=('https://github.com/arran4/pull-packager/releases/download/v0.1.11/pull-packager_0.1.11_linux_amd64.tar.gz')
-sha256sums_x86_64=('233103a8b5ff2278281de8f4956b1ec90f0792f2a4a5ce5e8663945520acc0fc')
-source_aarch64=('https://github.com/arran4/pull-packager/releases/download/v0.1.11/pull-packager_0.1.11_linux_arm64.tar.gz')
-sha256sums_aarch64=('2b95f53d18d609aa7d784016b48a722c8dfce7b0c0805545a4538edb2c2b2d61')
-
+source_x86_64=('https://github.com/arran4/pull-packager/releases/download/v0.1.13/pull-packager_0.1.13_linux_amd64.tar.gz')
+sha256sums_x86_64=('ede42e2457e9d25daea9264d7cd450cb0707b1d58169c22895d542b8c6585005')
+source_aarch64=('https://github.com/arran4/pull-packager/releases/download/v0.1.13/pull-packager_0.1.13_linux_arm64.tar.gz')
+sha256sums_aarch64=('f50f8146969c95f8474c511e8eb25eec8772446f319b889b00ba2f3e1d716b6f')
 source=('upstream-license-1.txt' )
 sha256sums=('d8a6cc31abc16b6748c7a21f21611f5a1ec33f67d22ca23d7da1c19b95496bee' )
 
 package() {
   install -Dm644 "$srcdir"/'upstream-license-1.txt' "$pkgdir/usr/share/licenses/$pkgname/"'upstream-license-1.txt'
+
   install -Dm755 "$srcdir/pull-packager" "$pkgdir/usr/bin/pull-packager"
 
 }

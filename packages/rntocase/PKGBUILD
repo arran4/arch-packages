@@ -1,22 +1,23 @@
-# Binary package; archive must contain the executable at its root.
+# Binary package; explicit bundles preserve the complete application directory.
 pkgname='rntocase'
-pkgver='0.3.5'
-pkgrel=2
+pkgver='0.3.6'
+pkgrel=1
 pkgdesc='Some utilities to rename files, to upper, lower, title, camel, kebab, darwin case and many more'
 arch=('x86_64' 'aarch64' )
 url='https://github.com/arran4/rntocase'
 license=('GPL-3.0-only')
+# Preserve upstream binary contents, including any supplied debug symbols.
 options=('!strip' '!debug')
-source_x86_64=('https://github.com/arran4/rntocase/releases/download/v0.3.5/rntocase_0.3.5_linux_amd64.tar.gz')
-sha256sums_x86_64=('22825c79c432ab0caa80fe768fcad8a44615ce3672630ef9851a51f7b83191bf')
-source_aarch64=('https://github.com/arran4/rntocase/releases/download/v0.3.5/rntocase_0.3.5_linux_arm64.tar.gz')
-sha256sums_aarch64=('97eb55f28bcca519b02bf03bce3272d3e720ebe0b7fafe0f24e96a893d56dfaf')
-
+source_x86_64=('https://github.com/arran4/rntocase/releases/download/v0.3.6/rntocase_0.3.6_linux_amd64.tar.gz')
+sha256sums_x86_64=('c72db0e872a2e776796ced91e3a9a69c927d11110d4043f8e3345baca7a63d84')
+source_aarch64=('https://github.com/arran4/rntocase/releases/download/v0.3.6/rntocase_0.3.6_linux_arm64.tar.gz')
+sha256sums_aarch64=('d3997d65adde1af8caa1e288e01aa5625243ff0433571d6d105daddf315dc8ad')
 source=('upstream-license-1.txt' )
 sha256sums=('3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986' )
 
 package() {
   install -Dm644 "$srcdir"/'upstream-license-1.txt' "$pkgdir/usr/share/licenses/$pkgname/"'upstream-license-1.txt'
+
   install -Dm755 "$srcdir/rntocase" "$pkgdir/usr/bin/rntocase"
 
 }
