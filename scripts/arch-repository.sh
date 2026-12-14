@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Hydration schema: 1; Pull Packager: dev-35908200aa7e4e8c7810e847202300a51e081ba3
 # SPDX-License-Identifier: AGPL-3.0-only
 # Native Arch repository staging. No network publication occurs here.
 set -euo pipefail
@@ -111,6 +112,9 @@ index_packages() {
     case "$mode" in auto|required) ;; *) fail "Expected auto or required signing mode" ;; esac
     if [[ -z "$key" ]]; then
         [[ "$mode" == auto && -z "$passphrase" && -z "$requested" ]] || fail "Signing key required or incomplete signing configuration"
+    fi
+    if [[ "$mode" == required && -z "$requested" ]]; then
+        fail "Required signing needs the expected primary fingerprint"
     fi
     new_dir "$output"
     output=$(realpath "$output")

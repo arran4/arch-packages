@@ -53,11 +53,13 @@ See [update releases](https://github.com/arran4/arch-packages/releases), the [Ar
 
 Run the **Stage Arch binary repository** workflow from the reviewed default branch. It builds and lints every x86_64 recipe, indexes native packages using repo-add, and verifies installation through a local pacman repository. Output is the `arch-repository-x86_64` Actions artifact, not a public package feed. GitHub Pages remains a recipe catalogue only.
 
-For signed staging, first configure an Actions environment named `arch-signing` with a default-branch-only deployment rule and appropriate approval rules. Store an exported dedicated OpenPGP signing key or signing subkey in the environment secret `ARCH_SIGNING_KEY`, and optionally `ARCH_SIGNING_PASSPHRASE`. Set environment variable `ARCH_SIGNING_FINGERPRINT` to pin the expected full primary fingerprint. Never use a personal primary secret key or repository-level secret shared with PR jobs.
+Signing is off by default: the workflow's `environment: arch-signing` line and four `ARCH_SIGNING_*` settings are commented out. Uncomment all five lines to enable signing, or hydrate with `--arch-signing required`. This checkout was generated with signing disabled; no signing environment or secrets are needed.
+
+For the complete copyable commands to create a dedicated GPG key and passphrase, export its fingerprint and CI signing subkey, store/select it in Bitwarden, and configure the protected environment and secrets with gh, see the [Arch repository signing setup](https://arran4.github.io/pull-packager/docs/arch-signing/). Do not use a personal primary secret key.
 
 ~~~sh
-gh secret set ARCH_SIGNING_KEY --env arch-signing -R arran4/arch-packages < signing-subkey.asc
-gh workflow run arch-repository.yml -R arran4/arch-packages --ref main -f signing=required
+gh workflow run arch-repository.yml -R arran4/arch-packages --ref main
 ~~~
 
-Use `signing=auto` for local staging with no key. A configured key must sign successfully; missing required credentials, mismatched fingerprints and invalid keys fail. No unsigned public repository is published. The verified artifact includes package and database signatures, the public key and its fingerprint when signing is enabled. Hosting, key distribution, rotation and public pacman configuration require a separate publication decision.
+When enabled, signing requires a key and pinned fingerprint; invalid or incomplete configuration fails closed. Disabled mode only stages unsigned local artifacts. No public feed is published. Keep the verified public key and fingerprint for users; configure hosting and rotation separately. Generated workflow headers distinguish the hydration schema and the CLI release from the Action pin.
+

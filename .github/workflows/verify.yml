@@ -1,3 +1,4 @@
+# Hydration schema: 1; Pull Packager: dev-35908200aa7e4e8c7810e847202300a51e081ba3
 name: Verify Arch packages
 on:
   workflow_call:
