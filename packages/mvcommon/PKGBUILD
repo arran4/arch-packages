@@ -1,17 +1,23 @@
-# Binary package; archive must contain the executable at its root.
+# Binary package; explicit bundles preserve the complete application directory.
 pkgname='mvcommon'
-pkgver='1.0.11'
+pkgver='1.0.12'
 pkgrel=1
 pkgdesc='Tool for moving files into a folder where they have a common prefix'
 arch=('x86_64' 'aarch64' )
 url='https://github.com/arran4/mvcommon'
 license=('GPL-3.0-only')
-source_x86_64=('https://github.com/arran4/mvcommon/releases/download/v1.0.11/mvcommon_1.0.11_linux_amd64.tar.gz')
-sha256sums_x86_64=('e0b3b3eb290791f2f4f4e706fdbd6c8575ee87319ed9821fc8ec5f24bec5fcd5')
-source_aarch64=('https://github.com/arran4/mvcommon/releases/download/v1.0.11/mvcommon_1.0.11_linux_arm64.tar.gz')
-sha256sums_aarch64=('f0d682566798c0712f8fc46bcc3e7b31e1d0413e8a94e2024fe947b3c0bb8fca')
+# Preserve upstream binary contents, including any supplied debug symbols.
+options=('!strip' '!debug')
+source_x86_64=('https://github.com/arran4/mvcommon/releases/download/v1.0.12/mvcommon_1.0.12_linux_amd64.tar.gz')
+sha256sums_x86_64=('173a31b76da9768e3c1a2b3e7765b97a747ff607f3bdc2d546173be4a7e154c9')
+source_aarch64=('https://github.com/arran4/mvcommon/releases/download/v1.0.12/mvcommon_1.0.12_linux_arm64.tar.gz')
+sha256sums_aarch64=('5959f1cf2e645acc51c4ca3dd1e1d14c7c883f8314a8009e710ec177d8ad4f72')
+source=('upstream-license-1.txt' )
+sha256sums=('3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986' )
 
 package() {
+  install -Dm644 "$srcdir"/'upstream-license-1.txt' "$pkgdir/usr/share/licenses/$pkgname/"'upstream-license-1.txt'
+
   install -Dm755 "$srcdir/mvcommon" "$pkgdir/usr/bin/mvcommon"
 
 }
