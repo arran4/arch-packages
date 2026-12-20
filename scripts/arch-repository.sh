@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Hydration schema: 1; Pull Packager: dev-81faedee5028c9937827909c45606b926e9b1370
+# Hydration schema: 1; Pull Packager: dev-4eca97c637a26f259a2e26c49607ca1f8bdc6249
 # SPDX-License-Identifier: AGPL-3.0-only
 # Native Arch repository staging. No network publication occurs here.
 set -euo pipefail

@@ -1,4 +1,4 @@
-# Hydration schema: 1; Pull Packager: dev-205fd56d834b5af05464bda98130779d607674d3
+# Hydration schema: 1; Pull Packager: dev-4eca97c637a26f259a2e26c49607ca1f8bdc6249
 name: Verify Arch packages
 on:
   workflow_call:
@@ -32,6 +32,8 @@ jobs:
           EVENT_NAME: ${{ github.event_name }}
         run: |
           set -euo pipefail
+          # Direct PR and manual events do not have workflow_call inputs.
+          CANDIDATE=${CANDIDATE:-false}
           if [[ "$CANDIDATE" != true && "$EVENT_NAME" == pull_request && -z "$BASE_SHA" ]]; then
             echo "Missing pull request base SHA" >&2
             exit 1
