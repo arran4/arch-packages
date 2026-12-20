@@ -1,0 +1,23 @@
+pkgname='rdpm'
+pkgver='0.2.2'
+pkgrel=1
+pkgdesc='Keyboard-first development project and container launcher'
+arch=('x86_64' 'aarch64' )
+url='https://github.com/arran4/rdpm'
+license=('MIT')
+options=('!debug' '!strip')
+depends=('git' 'coreutils')
+source_x86_64=('https://github.com/arran4/rdpm/releases/download/v0.2.2/rdpm_0.2.2_linux_amd64.tar.gz')
+sha256sums_x86_64=('d77b61ddff905a48c826838540f7fe890b5bbc0ad382675211d451fdb44adea4')
+source_aarch64=('https://github.com/arran4/rdpm/releases/download/v0.2.2/rdpm_0.2.2_linux_arm64.tar.gz')
+sha256sums_aarch64=('aadcd0001ac14dc70f7fee1419d15e142db0c3cbb275825877ba3ca03a18b680')
+
+package() {
+  install -Dm755 "$srcdir/rdpm" "$pkgdir/usr/bin/rdpm"
+  install -Dm644 "$srcdir/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  if [[ -f "$srcdir/man/rdpm.1" ]]; then
+    install -Dm644 "$srcdir/man/rdpm.1" "$pkgdir/usr/share/man/man1/rdpm.1"
+  elif [[ -f "$srcdir/rdpm.1" ]]; then
+    install -Dm644 "$srcdir/rdpm.1" "$pkgdir/usr/share/man/man1/rdpm.1"
+  fi
+}
