@@ -1,3 +1,4 @@
+# Hydration schema: 1; Pull Packager: dev-4eca97c637a26f259a2e26c49607ca1f8bdc6249
 name: Verify Arch packages
 on:
   workflow_call:
@@ -6,12 +7,8 @@ on:
         type: boolean
         default: false
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['packages/**', '.github/workflows/verify.yml']
   pull_request:
-    branches: [main]
-    paths: ['packages/**', '.github/workflows/verify.yml']
+    paths: ['packages/**', '.github/workflows/verify.yml', 'scripts/arch-repository.sh', '.github/workflows/arch-repository.yml']
 permissions:
   contents: read
 jobs:
@@ -21,39 +18,27 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/download-artifact@v4
         if: inputs.candidate
         with:
           name: candidate
           path: candidate
-      - name: Select package tree
+      - name: Select changed Arch recipes
+        shell: bash
         env:
           CANDIDATE: ${{ inputs.candidate }}
-        run: |
-          if [[ "$CANDIDATE" == true ]]; then
-            echo "PACKAGE_ROOT=candidate/packages" >> "$GITHUB_ENV"
-          else
-            echo "PACKAGE_ROOT=packages" >> "$GITHUB_ENV"
-          fi
-      - name: Build and install PKGBUILDs as native Arch packages
-        shell: bash
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           set -euo pipefail
-          docker run --rm -v "$PWD/$PACKAGE_ROOT:/recipes:ro" archlinux:base-devel bash -euc '
-            pacman -Syu --noconfirm --needed sudo
-            useradd -m builder
-            install -d -m 0750 /etc/sudoers.d
-            echo "builder ALL=(root) NOPASSWD: /usr/bin/pacman" > /etc/sudoers.d/90-package-builder
-            chmod 0440 /etc/sudoers.d/90-package-builder
-            visudo -cf /etc/sudoers.d/90-package-builder
-            for recipe in /recipes/*/PKGBUILD; do
-              [[ -f "$recipe" ]] || continue
-              work=$(mktemp -d)
-              cp -r "$(dirname "$recipe")/." "$work/"
-              chown -R builder:builder "$work"
-              cd "$work"
-              runuser -u builder -- makepkg --printsrcinfo
-              runuser -u builder -- makepkg --syncdeps --noconfirm
-              pacman -U --noconfirm --needed ./*.pkg.tar.zst
-            done
-          '
+          # Direct PR and manual events do not have workflow_call inputs.
+          CANDIDATE=${CANDIDATE:-false}
+          if [[ "$CANDIDATE" != true && "$EVENT_NAME" == pull_request && -z "$BASE_SHA" ]]; then
+            echo "Missing pull request base SHA" >&2
+            exit 1
+          fi
+          bash scripts/arch-repository.sh select "$RUNNER_TEMP/arch-recipes" "$CANDIDATE" "$BASE_SHA"
+          echo "PACKAGE_ROOT=$RUNNER_TEMP/arch-recipes" >> "$GITHUB_ENV"
+      - name: Native Arch recipe and package verification
+        run: bash scripts/arch-repository.sh build "$PACKAGE_ROOT" "$RUNNER_TEMP/arch-built"
