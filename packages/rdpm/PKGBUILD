@@ -1,5 +1,5 @@
 pkgname='rdpm'
-pkgver='0.2.2'
+pkgver='0.2.3'
 pkgrel=1
 pkgdesc='Keyboard-first development project and container launcher'
 arch=('x86_64' 'aarch64' )
@@ -7,10 +7,10 @@ url='https://github.com/arran4/rdpm'
 license=('MIT')
 options=('!debug' '!strip')
 depends=('git' 'coreutils')
-source_x86_64=('https://github.com/arran4/rdpm/releases/download/v0.2.2/rdpm_0.2.2_linux_amd64.tar.gz')
-sha256sums_x86_64=('d77b61ddff905a48c826838540f7fe890b5bbc0ad382675211d451fdb44adea4')
-source_aarch64=('https://github.com/arran4/rdpm/releases/download/v0.2.2/rdpm_0.2.2_linux_arm64.tar.gz')
-sha256sums_aarch64=('aadcd0001ac14dc70f7fee1419d15e142db0c3cbb275825877ba3ca03a18b680')
+source_x86_64=('https://github.com/arran4/rdpm/releases/download/v0.2.3/rdpm_0.2.3_linux_amd64.tar.gz')
+sha256sums_x86_64=('5abe53f15682be6f999336bab2042c75e01fa229d4f043bcbcf42712745d8b82')
+source_aarch64=('https://github.com/arran4/rdpm/releases/download/v0.2.3/rdpm_0.2.3_linux_arm64.tar.gz')
+sha256sums_aarch64=('e41d4314efc3aeebe22fc95c1fde8a06e87f0c2b1fba24da6d4a323142c388c5')
 
 package() {
   install -Dm755 "$srcdir/rdpm" "$pkgdir/usr/bin/rdpm"
