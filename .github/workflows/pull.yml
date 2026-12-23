@@ -31,6 +31,7 @@ jobs:
         with:
           name: candidate
           path: candidate/
+          retention-days: 1
           if-no-files-found: error
   verify:
     needs: pull
