@@ -1,0 +1,23 @@
+# Binary package; explicit bundles preserve the complete application directory.
+pkgname='g2'
+pkgver='0.0.113'
+pkgrel=1
+pkgdesc='g2 Gentoo Tools'
+arch=('x86_64' 'aarch64' )
+url='https://pkg.go.dev/github.com/arran4/g2'
+license=('GPL-2.0-only')
+# Preserve upstream binary contents, including any supplied debug symbols.
+options=('!strip' '!debug')
+source_x86_64=('https://github.com/arran4/g2/releases/download/v0.0.113/g2_0.0.113_linux_amd64.tar.gz')
+sha256sums_x86_64=('000270d1388e9120a8754c02ea471b9a66ff855f5e48e1e0ca974a887b229e7b')
+source_aarch64=('https://github.com/arran4/g2/releases/download/v0.0.113/g2_0.0.113_linux_arm64.tar.gz')
+sha256sums_aarch64=('531da275b5d060f00450f6d6115e13e9059c7056e36abaff5694cd116f076188')
+source=('upstream-license-1.txt' )
+sha256sums=('edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6' )
+
+package() {
+  install -Dm644 "$srcdir"/'upstream-license-1.txt' "$pkgdir/usr/share/licenses/$pkgname/"'upstream-license-1.txt'
+
+  install -Dm755 "$srcdir/g2" "$pkgdir/usr/bin/g2"
+
+}
