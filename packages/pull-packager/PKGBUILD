@@ -1,6 +1,6 @@
 # Binary package; explicit bundles preserve the complete application directory.
 pkgname='pull-packager'
-pkgver='0.1.15'
+pkgver='0.1.17'
 pkgrel=1
 pkgdesc='Release and pull package definitions'
 arch=('x86_64' 'aarch64' )
@@ -9,10 +9,10 @@ license=('AGPL-3.0-only')
 # Preserve upstream binary contents, including any supplied debug symbols.
 options=('!strip' '!debug')
 depends=('github-cli' )
-source_x86_64=('https://github.com/arran4/pull-packager/releases/download/v0.1.15/pull-packager_0.1.15_linux_amd64.tar.gz')
-sha256sums_x86_64=('9770af84f7b069c0f763f6a3ef34ab6585bb56efb1d475a2819c1be68feb9a62')
-source_aarch64=('https://github.com/arran4/pull-packager/releases/download/v0.1.15/pull-packager_0.1.15_linux_arm64.tar.gz')
-sha256sums_aarch64=('76cb5111145a0be795e3b92ebf0ebd95275a310fbfcaa858b198a1aa08444796')
+source_x86_64=('https://github.com/arran4/pull-packager/releases/download/v0.1.17/pull-packager_0.1.17_linux_amd64.tar.gz')
+sha256sums_x86_64=('34f11ed18e8dbbf406c70b8b490ea2f31b93725c218f0a3744403749ce2a9994')
+source_aarch64=('https://github.com/arran4/pull-packager/releases/download/v0.1.17/pull-packager_0.1.17_linux_arm64.tar.gz')
+sha256sums_aarch64=('4018df6c89673d585a72ebd280799ff80dc5cc2b9b72137402a84f55fb52a80b')
 source=('upstream-license-1.txt' )
 sha256sums=('d8a6cc31abc16b6748c7a21f21611f5a1ec33f67d22ca23d7da1c19b95496bee' )
 
