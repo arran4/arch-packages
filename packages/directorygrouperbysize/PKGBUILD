@@ -1,0 +1,23 @@
+# Binary package; explicit bundles preserve the complete application directory.
+pkgname='directorygrouperbysize'
+pkgver='1.0.4'
+pkgrel=1
+pkgdesc='Group directory listings into sets that fit fixed-size storage'
+arch=('x86_64' 'aarch64' )
+url='https://github.com/arran4/directoryGrouperBySize'
+license=('MIT')
+# Preserve upstream binary contents, including any supplied debug symbols.
+options=('!strip' '!debug')
+source_x86_64=('https://github.com/arran4/directoryGrouperBySize/releases/download/v1.0.4/directoryGrouperBySize_1.0.4_linux_amd64.tar.gz')
+sha256sums_x86_64=('f7ffe5f11493b9df22f49d80302f72d01521182886613c767e3323f61b5715c6')
+source_aarch64=('https://github.com/arran4/directoryGrouperBySize/releases/download/v1.0.4/directoryGrouperBySize_1.0.4_linux_arm64.tar.gz')
+sha256sums_aarch64=('b7d85018e49d39b279a5c82f37fb36236b5cc427772291e9d44e599d4213ab93')
+source=('upstream-license-1.txt' )
+sha256sums=('e5b9e4a2a3232a8192aab794b2dd6fad22407f4fa2aa9c1398da88bb60616039' )
+
+package() {
+  install -Dm644 "$srcdir"/'upstream-license-1.txt' "$pkgdir/usr/share/licenses/$pkgname/"'upstream-license-1.txt'
+
+  install -Dm755 "$srcdir/directoryGrouperBySize" "$pkgdir/usr/bin/directoryGrouperBySize"
+
+}
