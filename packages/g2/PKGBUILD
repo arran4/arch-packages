@@ -1,6 +1,6 @@
 # Binary package; explicit bundles preserve the complete application directory.
 pkgname='g2'
-pkgver='0.0.115'
+pkgver='0.0.116'
 pkgrel=1
 pkgdesc='g2 Gentoo Tools'
 arch=('x86_64' 'aarch64' )
@@ -8,10 +8,10 @@ url='https://arran4.github.io/g2/'
 license=('GPL-2.0-only')
 # Preserve upstream binary contents, including any supplied debug symbols.
 options=('!strip' '!debug')
-source_x86_64=('https://github.com/arran4/g2/releases/download/v0.0.115/g2_0.0.115_linux_amd64.tar.gz')
-sha256sums_x86_64=('92fdd0caaae9a9d003df523b21418317ccad9c79c80e0365534ba4672c268ee9')
-source_aarch64=('https://github.com/arran4/g2/releases/download/v0.0.115/g2_0.0.115_linux_arm64.tar.gz')
-sha256sums_aarch64=('452e047ce583969078ffbed627c06989a8321b51ec7f90a035b76b1e162adc22')
+source_x86_64=('https://github.com/arran4/g2/releases/download/v0.0.116/g2_0.0.116_linux_amd64.tar.gz')
+sha256sums_x86_64=('0e7522e1180fce43f31d2619cdcea7f1eef2118f93196079d431b42ec09583e6')
+source_aarch64=('https://github.com/arran4/g2/releases/download/v0.0.116/g2_0.0.116_linux_arm64.tar.gz')
+sha256sums_aarch64=('b5f5f37b62564a70b9b3def9caab7c53bac223c2c108f44d72d4395c6b8bc0ff')
 source=('upstream-license-1.txt' )
 sha256sums=('edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6' )
 

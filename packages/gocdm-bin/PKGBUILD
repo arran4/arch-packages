@@ -1,0 +1,29 @@
+pkgname='gocdm-bin'
+pkgver='0.0.31'
+pkgrel=1
+pkgdesc='Terminal-based Linux session selector and PAM-aware login manager'
+arch=('x86_64' 'aarch64' )
+url='https://arran4.github.io/gocdm/'
+license=('GPL-2.0-only')
+depends=('glibc' 'pam')
+provides=('gocdm')
+conflicts=('gocdm' 'gocdm-nopam')
+options=('!strip' '!debug')
+source_x86_64=('https://github.com/arran4/gocdm/releases/download/v0.0.31/gocdm_0.0.31_linux_amd64.tar.gz')
+sha256sums_x86_64=('a26896f60dfa45729cfae23a538b9d51188f254ef4656eaf3fe96adf80f737fa')
+source_aarch64=('https://github.com/arran4/gocdm/releases/download/v0.0.31/gocdm_0.0.31_linux_arm64.tar.gz')
+sha256sums_aarch64=('4b7cd368bbd05799bf23a284a6b3c3f6798dd3c8294c45dc099744babbc9980a')
+
+package() {
+  install -Dm755 "$srcdir/gocdm" "$pkgdir/usr/bin/gocdm"
+  install -Dm644 "$srcdir/README.md" "$pkgdir/usr/share/doc/gocdm/README.md"
+  install -Dm644 "$srcdir/license.txt" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 "$srcdir/profile.sh" "$pkgdir/usr/share/doc/gocdm/profile.sh"
+  if [[ -f "$srcdir/examples/gocdmrc" ]]; then
+    install -Dm644 "$srcdir/examples/gocdmrc" "$pkgdir/usr/share/doc/gocdm/gocdmrc.example"
+  else
+    install -Dm644 "$srcdir/examples/cdmrc" "$pkgdir/usr/share/doc/gocdm/cdmrc.example"
+  fi
+  install -d "$pkgdir/usr/share/gocdm/themes"
+  install -m644 "$srcdir"/themes/* "$pkgdir/usr/share/gocdm/themes/"
+}
