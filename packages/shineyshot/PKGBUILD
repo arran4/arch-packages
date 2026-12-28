@@ -1,0 +1,22 @@
+pkgname='shineyshot'
+pkgver='1.0.10'
+pkgrel=1
+pkgdesc='Screenshot capture and annotation for X11 and Wayland'
+arch=('aarch64' 'x86_64' )
+url='https://github.com/arran4/shineyshot'
+license=('AGPL-3.0-only')
+options=('!strip' '!debug')
+optdepends=('xdg-desktop-portal: Wayland screenshot portal; install a session-appropriate backend')
+source_aarch64=('https://github.com/arran4/shineyshot/releases/download/v1.0.10/shineyshot_1.0.10_Linux_arm64.tar.gz')
+sha256sums_aarch64=('a621402e8acc1045c34ef28b2884ddb37fa4d82934f3967d8a427d2666df8dc1')
+source_x86_64=('https://github.com/arran4/shineyshot/releases/download/v1.0.10/shineyshot_1.0.10_Linux_x86_64.tar.gz')
+sha256sums_x86_64=('39c03f213d7d7b776b143a8dffdc94bc3fb50bb7bcd393ae11536b5d939d770f')
+
+package() {
+  install -Dm755 "$srcdir/shineyshot" "$pkgdir/usr/bin/shineyshot"
+  install -Dm644 "$srcdir/assets/shineyshot.desktop" "$pkgdir/usr/share/applications/shineyshot.desktop"
+  install -Dm644 "$srcdir/assets/icons/shineyshot.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/shineyshot.svg"
+  install -Dm644 "$srcdir/docs/shineyshot.1" "$pkgdir/usr/share/man/man1/shineyshot.1"
+  install -Dm644 "$srcdir/README.md" "$pkgdir/usr/share/doc/$pkgname/README.md"
+  install -Dm644 "$srcdir/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

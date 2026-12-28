@@ -1,0 +1,23 @@
+# Binary package; explicit bundles preserve the complete application directory.
+pkgname='mostcomm'
+pkgver='1.2.12'
+pkgrel=1
+pkgdesc='A cli utility for finding the most common and sorting by length, lines-sets in a text file'
+arch=('x86_64' 'aarch64' )
+url='https://github.com/arran4/mostcomm'
+license=('MIT')
+# Preserve upstream binary contents, including any supplied debug symbols.
+options=('!strip' '!debug')
+source_x86_64=('https://github.com/arran4/mostcomm/releases/download/v1.2.12/mostcomm_1.2.12_linux_amd64.tar.gz')
+sha256sums_x86_64=('8f23728156df6ce6c8ca990c167abaeb1987e9b70aec62091308bcaaa5e90015')
+source_aarch64=('https://github.com/arran4/mostcomm/releases/download/v1.2.12/mostcomm_1.2.12_linux_arm64.tar.gz')
+sha256sums_aarch64=('97a6097e1cab239a4888ae2ddda7a0520aec1509597c4c746d61c687d81caae1')
+source=('upstream-license-1.txt' )
+sha256sums=('eb832150effa26789f1eb9702dd9054022b40b15da85d1b44d4795e464e9ef67' )
+
+package() {
+  install -Dm644 "$srcdir"/'upstream-license-1.txt' "$pkgdir/usr/share/licenses/$pkgname/"'upstream-license-1.txt'
+
+  install -Dm755 "$srcdir/mostcomm" "$pkgdir/usr/bin/mostcomm"
+
+}

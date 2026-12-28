@@ -2,6 +2,7 @@ Trusted source repositories; one owner/repo per line.
 Documentation: https://arran4.github.io/pull-packager/
 -- github-sources.txt --
 arran4/pull-packager
+arran4/phonenumber
 arran4/mvcommon
 arran4/flutter_google_datastore
 arran4/gocdm
@@ -11,3 +12,8 @@ arran4/send_to_linkwarden
 arran4/header
 arran4/rntocase
 arran4/rdpm
+arran4/shineyshot
+arran4/g2
+arran4/go-subcommand
+arran4/mostcomm
+arran4/directoryGrouperBySize
