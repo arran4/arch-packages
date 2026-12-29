@@ -1,5 +1,5 @@
 pkgname='gocdm-bin'
-pkgver='0.0.32'
+pkgver='0.0.33'
 pkgrel=1
 pkgdesc='Terminal-based Linux session selector and PAM-aware login manager'
 arch=('x86_64' 'aarch64' )
@@ -9,10 +9,10 @@ depends=('glibc' 'pam')
 provides=('gocdm')
 conflicts=('gocdm' 'gocdm-nopam')
 options=('!strip' '!debug')
-source_x86_64=('https://github.com/arran4/gocdm/releases/download/v0.0.32/gocdm_0.0.32_linux_amd64.tar.gz')
-sha256sums_x86_64=('86affb187bccca2c7aebec81104a0ab5780ce74d597cd996ba7282449874eefd')
-source_aarch64=('https://github.com/arran4/gocdm/releases/download/v0.0.32/gocdm_0.0.32_linux_arm64.tar.gz')
-sha256sums_aarch64=('3f035f3c128dc1c35c86f1419fb5685a245e75e6a8d3457b32fd757d2abb6ace')
+source_x86_64=('https://github.com/arran4/gocdm/releases/download/v0.0.33/gocdm_0.0.33_linux_amd64.tar.gz')
+sha256sums_x86_64=('3a01afdf89b26e02a11e00cc757c4462640e177a7a8bfffe7b8ee36247814d63')
+source_aarch64=('https://github.com/arran4/gocdm/releases/download/v0.0.33/gocdm_0.0.33_linux_arm64.tar.gz')
+sha256sums_aarch64=('7fbcfb42c7a7771d543d953f027fe0e046eae9a4d1065cf37fb2b26e6bf21596')
 
 package() {
   install -Dm755 "$srcdir/gocdm" "$pkgdir/usr/bin/gocdm"
